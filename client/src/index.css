@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --surface: #f8f4ee;
+  --surface-strong: #f0e6d8;
+  --ink: #2c231b;
+  --ink-muted: #625347;
+  --accent: #d87b2c;
+  --accent-strong: #b8611c;
+  --accent-soft: #f6d3b7;
+  --line: #e2d6c4;
+  --card: #fffaf3;
+  --shadow: rgba(60, 35, 12, 0.12) 0 18px 45px -18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Fraunces', serif;
+  background: radial-gradient(circle at top left, #f7eee3, #efe4d4 45%, #f9f4ec 100%);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.font-sans {
+  font-family: 'Manrope', sans-serif;
+}
+
+.soft-shadow {
+  box-shadow: var(--shadow);
+}
+
+/* Smooth tab transitions */
+[role="tabpanel"] {
+  animation: rise 0.35s ease-out;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-soft); }
+
+/* Focus rings */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
